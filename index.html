@@ -311,7 +311,7 @@
         </div>
         <p class="contact-note" data-copy="technicalNote">For a detailed technical assessment, we can share our roller specification form after your initial enquiry.</p>
       </div>
-      <form class="request-form" action="https://formsubmit.co/info@sealroll.com" method="POST">
+      <form class="request-form" action="/api/contact" method="POST">
         <input type="hidden" name="_subject" value="SealRoll | New website enquiry">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.sealroll.com/thank-you.html?lang=en">
@@ -329,9 +329,12 @@
         <label><span data-copy="emailLabel">Email *</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label><span data-copy="phoneLabel">Phone (optional)</span><input type="tel" name="Phone" autocomplete="tel" maxlength="40"></label>
         <label class="form-full"><span data-copy="messageLabel">Your message *</span><textarea name="message" rows="6" required maxlength="6000" data-placeholder="messagePlaceholder" placeholder="Describe your application, request or technical issue."></textarea></label>
-        <p class="form-full form-notice"><span data-copy="formNotice">Your details are sent to SealRoll via FormSubmit to respond to your request. Please do not include sensitive information.</span> <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" data-copy="privacyLink">FormSubmit privacy information</a></p>
-        <div class="form-full form-submit-row"><button class="btn primary" type="submit" data-copy="submitLabel">Send request</button><small data-copy="requiredNote">* Required fields</small></div>
-        <p class="form-full contact-note" data-copy="captchaNote">A security check may appear after you select Send. If you have trouble, email info@sealroll.com directly.</p>
+        <p class="form-full form-notice"><span data-copy="formNotice">Your details are sent to SealRoll via FormSubmit to respond to your request. Cloudflare Turnstile provides spam protection. Please do not include sensitive information.</span> <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" data-copy="privacyLink">FormSubmit privacy information</a></p>
+        <div class="form-full cf-turnstile" data-sitekey="0x4AAAAAAGeSki_4q-7KD7A7" data-action="contact" data-theme="dark" data-size="flexible"></div>
+        <p id="contact-status" class="form-full contact-status" role="status" aria-live="polite" hidden></p>
+        <noscript><p>Please enable JavaScript or email info@sealroll.com. / Lütfen JavaScript’i etkinleştirin veya info@sealroll.com adresine yazın.</p></noscript>
+        <div class="form-full form-submit-row"><button class="btn primary" type="submit" disabled data-copy="submitLabel">Send request</button><small data-copy="requiredNote">* Required fields</small></div>
+        <p class="form-full contact-note" data-copy="captchaNote">Complete the security check above, then send your request. If you have trouble, email info@sealroll.com directly.</p>
       </form>
     </section>
   </main>
@@ -344,6 +347,8 @@
     </div>
   </footer>
   <script src="lang.js" defer></script>
+  <script src="contact.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <!-- SealRoll Cookie Consent -->
 <style>

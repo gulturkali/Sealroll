@@ -435,3 +435,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .request-form button{font:inherit;cursor:pointer}.request-form .contact-note{margin:0}
 @media(max-width:900px){.catalog-section,.contact{grid-template-columns:1fr;gap:30px}}
 @media(max-width:520px){.request-form{grid-template-columns:1fr;padding:20px;gap:18px}.catalog-link{padding:20px}}
+
+.contact-status{padding:14px;border:1px solid var(--accent);border-radius:8px;line-height:1.6;margin:0}.contact-status[hidden]{display:none}.request-form button:disabled{opacity:.6;cursor:wait}.request-form .cf-turnstile{min-width:0;overflow:hidden}
