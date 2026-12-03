@@ -397,8 +397,10 @@
   const banner = document.getElementById('sr-cookie-banner');
 
   let loaded = false;
+  let analyticsConsentGranted = false;
 
   function loadAnalytics() {
+    analyticsConsentGranted = true;
     if (loaded) return;
     loaded = true;
 
@@ -432,6 +434,7 @@
     if (value === 'accepted') {
       loadAnalytics();
     } else {
+      analyticsConsentGranted = false;
       gtag('consent', 'update', {
         analytics_storage: 'denied'
       });
@@ -439,6 +442,31 @@
       if (loaded) location.reload();
     }
   }
+
+  // Count catalogue link activations only after analytics consent.
+  // Dedicated event names allow TR/EN totals without custom dimensions.
+  document.querySelectorAll('.catalog-link').forEach(link => {
+    function trackCatalogClick(event) {
+      if (event.defaultPrevented || !analyticsConsentGranted) return;
+      if (event.type === 'click' && event.button !== 0) return;
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      const language = link.getAttribute('lang');
+      if (language !== 'tr' && language !== 'en') return;
+      try {
+        gtag('event', 'catalog_download_' + language, {
+          send_to: id,
+          catalog_language: language,
+          file_name: link.getAttribute('href'),
+          file_extension: 'pdf',
+          link_url: link.href
+        });
+      } catch (error) {
+        // Analytics must never interrupt the native PDF download.
+      }
+    }
+    link.addEventListener('click', trackCatalogClick);
+    link.addEventListener('auxclick', trackCatalogClick);
+  });
 
   function translate() {
     const tr = document.querySelector(
