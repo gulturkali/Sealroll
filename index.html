@@ -88,9 +88,10 @@
           pickling and cleaning lines, oil removal sections and strip handling applications.
         </p>
         <div class="actions">
-          <a class="button primary" href="mailto:info@sealroll.com">Contact SealRoll</a>
+          <a class="button primary" href="#contact">Contact SealRoll</a>
           <a class="button secondary" href="#solutions">Explore Solutions</a>
         </div>
+        <a class="catalog-shortcut" href="#catalog" data-copy="catalogShortcut">Download catalog ↓</a>
       </div>
 
       <div class="hero-brand">
@@ -284,20 +285,54 @@
       </div>
     </section>
 
-    <section id="contact" class="section contact">
+    <section id="catalog" class="section catalog-section" aria-labelledby="catalog-title">
       <div>
+        <p class="eyebrow" data-copy="catalogEyebrow">PRODUCT CATALOG</p>
+        <h2 id="catalog-title" data-copy="catalogTitle">Explore SealRoll in detail.</h2>
+        <p data-copy="catalogDescription">Discover our roller technology, application areas and technical selection process.</p>
+      </div>
+      <div class="catalog-downloads">
+        <a class="catalog-link" href="SealRoll-Catalog-EN.pdf" download lang="en"><span><strong>English catalog</strong><small>English · PDF · 12 pages</small></span><span aria-hidden="true">↓</span></a>
+        <a class="catalog-link" href="SealRoll-Katalog-TR.pdf" download lang="tr"><span><strong>Türkçe katalog</strong><small>Türkçe · PDF · 12 sayfa</small></span><span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
         <p class="eyebrow">Contact</p>
-        <h2>Let’s build practical industrial value.</h2>
+        <h2 id="contact-title">Let’s build practical industrial value.</h2>
+        <p data-copy="formIntro">Tell us about your application or request technical support. Our team will get back to you by email.</p>
+        <div class="contact-card">
+          <strong>Ali Haydar Gültürk</strong>
+          <span>Founder &amp; Mechanical Engineer</span>
+          <a href="mailto:info@sealroll.com">info@sealroll.com</a>
+          <a href="tel:+905379363002">+90 537 936 3002</a>
+          <a href="https://www.sealroll.com">www.sealroll.com</a>
+          <span>Çorlu, Tekirdağ, Türkiye</span>
+        </div>
+        <p class="contact-note" data-copy="technicalNote">For a detailed technical assessment, we can share our roller specification form after your initial enquiry.</p>
       </div>
-
-      <div class="contact-card">
-        <strong>Ali Haydar Gültürk</strong>
-        <span>Founder & Mechanical Engineer</span>
-        <a href="mailto:ali@sealroll.com">ali@sealroll.com</a>
-        <a href="tel:+905379363002">+90 537 936 3002</a>
-        <a href="https://www.sealroll.com">www.sealroll.com</a>
-        <span>Çorlu, Tekirdağ TR</span>
-      </div>
+      <form class="request-form" action="https://formsubmit.co/info@sealroll.com" method="POST">
+        <input type="hidden" name="_subject" value="SealRoll | New website enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://www.sealroll.com/thank-you.html?lang=en">
+        <input type="hidden" name="Language" value="en">
+        <label class="form-full"><span data-copy="typeLabel">How can we help? *</span>
+          <select name="Request type" required>
+            <option value="" data-copy="typePlaceholder">Select a request type</option>
+            <option value="Product enquiry / Talep" data-copy="typeEnquiry">Product / quotation enquiry</option>
+            <option value="Technical support / Teknik destek" data-copy="typeSupport">Technical support</option>
+            <option value="General contact / Genel iletisim" data-copy="typeGeneral">General contact</option>
+          </select>
+        </label>
+        <label><span data-copy="nameLabel">Full name *</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label><span data-copy="companyLabel">Company *</span><input name="Company" autocomplete="organization" required maxlength="160"></label>
+        <label><span data-copy="emailLabel">Email *</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label><span data-copy="phoneLabel">Phone (optional)</span><input type="tel" name="Phone" autocomplete="tel" maxlength="40"></label>
+        <label class="form-full"><span data-copy="messageLabel">Your message *</span><textarea name="message" rows="6" required maxlength="6000" data-placeholder="messagePlaceholder" placeholder="Describe your application, request or technical issue."></textarea></label>
+        <p class="form-full form-notice"><span data-copy="formNotice">Your details are sent to SealRoll via FormSubmit to respond to your request. Please do not include sensitive information.</span> <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" data-copy="privacyLink">FormSubmit privacy information</a></p>
+        <div class="form-full form-submit-row"><button class="btn primary" type="submit" data-copy="submitLabel">Send request</button><small data-copy="requiredNote">* Required fields</small></div>
+        <p class="form-full contact-note" data-copy="captchaNote">A security check may appear after you select Send. If you have trouble, email info@sealroll.com directly.</p>
+      </form>
     </section>
   </main>
 
@@ -453,3 +488,4 @@
 
 </body>
 </html>
+

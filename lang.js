@@ -1,3 +1,53 @@
+const contactTranslations = {
+  "en": {
+    "catalogEyebrow": "PRODUCT CATALOG",
+    "catalogTitle": "Explore SealRoll in detail.",
+    "catalogDescription": "Discover our roller technology, application areas and technical selection process.",
+    "catalogShortcut": "Download catalog ↓",
+    "formIntro": "Tell us about your application or request technical support. Our team will get back to you by email.",
+    "technicalNote": "For a detailed technical assessment, we can share our roller specification form after your initial enquiry.",
+    "typeLabel": "How can we help? *",
+    "typePlaceholder": "Select a request type",
+    "typeEnquiry": "Product / quotation enquiry",
+    "typeSupport": "Technical support",
+    "typeGeneral": "General contact",
+    "nameLabel": "Full name *",
+    "companyLabel": "Company *",
+    "emailLabel": "Email *",
+    "phoneLabel": "Phone (optional)",
+    "messageLabel": "Your message *",
+    "messagePlaceholder": "Describe your application, request or technical issue.",
+    "formNotice": "Your details are sent to SealRoll via FormSubmit to respond to your request. Please do not include sensitive information.",
+    "privacyLink": "FormSubmit privacy information",
+    "submitLabel": "Send request",
+    "requiredNote": "* Required fields",
+    "captchaNote": "A security check may appear after you select Send. If you have trouble, email info@sealroll.com directly."
+  },
+  "tr": {
+    "catalogEyebrow": "ÜRÜN KATALOĞU",
+    "catalogTitle": "SealRoll’ü yakından tanıyın.",
+    "catalogDescription": "Merdane teknolojimizi, uygulama alanlarımızı ve teknik seçim sürecimizi inceleyin.",
+    "catalogShortcut": "Kataloğu indir ↓",
+    "formIntro": "Uygulamanızı paylaşın, teklif talebinizi iletin veya teknik destek alın. Ekibimiz e-posta üzerinden sizinle iletişime geçsin.",
+    "technicalNote": "Detaylı teknik değerlendirme için ilk görüşmemizin ardından merdane teknik bilgi formumuzu sizinle paylaşabiliriz.",
+    "typeLabel": "Size nasıl yardımcı olabiliriz? *",
+    "typePlaceholder": "Talep türünü seçin",
+    "typeEnquiry": "Ürün / teklif talebi",
+    "typeSupport": "Teknik destek",
+    "typeGeneral": "Genel iletişim",
+    "nameLabel": "Ad soyad *",
+    "companyLabel": "Firma *",
+    "emailLabel": "E-posta *",
+    "phoneLabel": "Telefon (isteğe bağlı)",
+    "messageLabel": "Mesajınız *",
+    "messagePlaceholder": "Uygulamanızı, talebinizi veya yaşadığınız teknik sorunu kısaca açıklayın.",
+    "formNotice": "Bilgileriniz, talebinize yanıt vermek amacıyla FormSubmit aracılığıyla SealRoll’e iletilir. Lütfen hassas bilgi paylaşmayın.",
+    "privacyLink": "FormSubmit gizlilik bilgisi",
+    "submitLabel": "Talebi gönder",
+    "requiredNote": "* Zorunlu alanlar",
+    "captchaNote": "Gönderim sırasında güvenlik doğrulaması çıkabilir. Sorun yaşarsanız doğrudan info@sealroll.com adresine yazabilirsiniz."
+  }
+};
 
 const translations = {
   en: {
@@ -241,6 +291,21 @@ function setLanguage(lang) {
     t.location
   );
 
+  // Catalog and enquiry form (preserve values when switching languages).
+  const copy = contactTranslations[language];
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    if (copy[el.dataset.copy]) el.textContent = copy[el.dataset.copy];
+  });
+  document.querySelectorAll('[data-placeholder]').forEach(el => {
+    el.placeholder = copy[el.dataset.placeholder] || '';
+  });
+  const form = document.querySelector('.request-form');
+  if (form) {
+    form.elements.namedItem('Language').value = language;
+    form.elements.namedItem('_next').value = 'https://www.sealroll.com/thank-you.html?lang=' + language;
+    form.elements.namedItem('_subject').value = language === 'tr' ? 'SealRoll | Yeni web sitesi talebi' : 'SealRoll | New website enquiry';
+  }
+
   // Footer
   setText(
     "footer div span:last-child",
@@ -300,4 +365,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
 
