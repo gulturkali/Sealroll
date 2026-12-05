@@ -17,8 +17,8 @@ const contactTranslations = {
     "phoneLabel": "Phone (optional)",
     "messageLabel": "Your message *",
     "messagePlaceholder": "Describe your application, request or technical issue.",
-    "formNotice": "Your details are sent to SealRoll via FormSubmit to respond to your request. Cloudflare Turnstile provides spam protection. Please do not include sensitive information.",
-    "privacyLink": "FormSubmit privacy information",
+    "formNotice": "Your details are sent to SealRoll via Resend to respond to your request. Cloudflare Turnstile provides spam protection. Please do not include sensitive information.",
+    "privacyLink": "Resend privacy information",
     "submitLabel": "Send request",
     "requiredNote": "* Required fields",
     "captchaNote": "Complete the security check above, then send your request. If you have trouble, email info@sealroll.com directly."
@@ -41,8 +41,8 @@ const contactTranslations = {
     "phoneLabel": "Telefon (isteğe bağlı)",
     "messageLabel": "Mesajınız *",
     "messagePlaceholder": "Uygulamanızı, talebinizi veya yaşadığınız teknik sorunu kısaca açıklayın.",
-    "formNotice": "Bilgileriniz, talebinize yanıt vermek amacıyla FormSubmit aracılığıyla SealRoll’e iletilir. Spam koruması Cloudflare Turnstile ile sağlanır. Lütfen hassas bilgi paylaşmayın.",
-    "privacyLink": "FormSubmit gizlilik bilgisi",
+    "formNotice": "Bilgileriniz, talebinize yanıt vermek amacıyla Resend aracılığıyla SealRoll’e iletilir. Spam koruması Cloudflare Turnstile ile sağlanır. Lütfen hassas bilgi paylaşmayın.",
+    "privacyLink": "Resend gizlilik bilgisi",
     "submitLabel": "Talebi gönder",
     "requiredNote": "* Zorunlu alanlar",
     "captchaNote": "Yukarıdaki güvenlik doğrulamasını tamamlayıp talebinizi gönderin. Sorun yaşarsanız info@sealroll.com adresine yazabilirsiniz."
