@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return fail(405, 'method'); }
   if (!origins.has(req.headers.origin)) return fail(403, 'origin');
   if (!(req.headers['content-type'] || '').startsWith('application/json')) return fail(415, 'format');
-  if (!process.env.TURNSTILE_SECRET_KEY) return fail(503, 'unavailable');
+  if (!process.env.TURNSTILE_SECRET_KEY || !process.env.RESEND_API_KEY) return fail(503, 'unavailable');
   let body;
   try {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -35,42 +35,31 @@ module.exports = async function handler(req, res) {
     verified=await check.json();
   } catch (_) { return fail(503,'verification_unavailable'); }
   if (!verified.success || !['sealroll.com','www.sealroll.com'].includes(verified.hostname) || verified.action!=='contact') return fail(400,'verification');
-  // The recipient and service settings are fixed server-side, never taken from the browser.
+  // Fixed sender and recipient: visitor input can only set Reply-To and body text.
   try {
-    const sent = await fetch('https://formsubmit.co/ajax/info@sealroll.com', {
-      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json',
-        'Referer':'https://www.sealroll.com/','Origin':'https://www.sealroll.com'},
-      body:JSON.stringify({name,Company:company,email,Phone:phone,message,
-        Request_type:body['Request type'],Language:language,
-        _subject:language==='tr'?'SealRoll | Yeni web sitesi talebi':'SealRoll | New website enquiry',
-        _template:'table',_captcha:'false',_url:'https://www.sealroll.com/'}),
+    const sent = await fetch('https://api.resend.com/emails', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer ' + process.env.RESEND_API_KEY},
+      body:JSON.stringify({
+        from:'SealRoll Website <website@forms.sealroll.com>',
+        to:['info@sealroll.com'],
+        reply_to:email,
+        subject:language==='tr'?'SealRoll | Yeni web sitesi talebi':'SealRoll | New website enquiry',
+        text:[
+          'Name: ' + name, 'Company: ' + company, 'Email: ' + email,
+          'Phone: ' + phone, 'Request: ' + body['Request type'],
+          'Language: ' + language, '', 'Message:', message
+        ].join('\n')
+      }),
       signal:AbortSignal.timeout(15000)
     });
-    // Log only diagnostic categories, never form fields, tokens or response bodies.
-    const responseText = await sent.text();
     let result;
-    try { result = JSON.parse(responseText); } catch (_) {
-      console.error('[contact-delivery]', JSON.stringify({
-        status:sent.status, reason:'non_json_response',
-        html:/<!doctype html|<html/i.test(responseText),
-        challenge:/cloudflare|just a moment|challenge-platform/i.test(responseText)
-      }));
+    try { result = await sent.json(); } catch (_) {
+      console.error('[contact-delivery]', JSON.stringify({status:sent.status,reason:'non_json_response'}));
       return fail(502,'delivery');
     }
-    const providerMessage = typeof result?.message === 'string' ? result.message : '';
-    const activation = /activat|confirm your email/i.test(providerMessage);
-    if (!sent.ok || ![true,'true'].includes(result?.success) || activation) {
-      const reason = activation ? 'activation_required'
-        : /captcha|robot/i.test(providerMessage) ? 'captcha_required'
-        : /limit|too many|quota/i.test(providerMessage) ? 'rate_limit'
-        : /email|e-mail/i.test(providerMessage) ? 'email_rejected'
-        : /ajax/i.test(providerMessage) ? 'ajax_rejected'
-        : /origin|referer|referrer|domain|url/i.test(providerMessage) ? 'source_rejected'
-        : /block|forbidden|denied/i.test(providerMessage) ? 'access_denied'
-        : /empty|required|missing/i.test(providerMessage) ? 'missing_fields'
-        : 'provider_rejected';
-      console.error('[contact-delivery]', JSON.stringify({status:sent.status, reason,
-        successType:typeof result?.success, accepted:[true,'true'].includes(result?.success)}));
+    if (!sent.ok || typeof result?.id !== 'string' || !result.id) {
+      console.error('[contact-delivery]', JSON.stringify({status:sent.status,reason:'provider_rejected'}));
       return fail(502,'delivery');
     }
     return res.status(200).json({success:true});
